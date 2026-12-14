@@ -1,4 +1,4 @@
-﻿# UrbanNest
+# UrbanNest
 A full-stack portfolio application using fictional housing data. React, FastAPI, PostgreSQL + pgvector, LangChain Ollama, JWT/Argon2, Pytest, Docker and GitHub Actions. No Locust, Java or other excluded technologies.
 
 ## Start on Windows (fresh installation)
