@@ -1,4 +1,4 @@
-# AI Habitat
+﻿# UrbanNest
 A full-stack portfolio application using fictional housing data. React, FastAPI, PostgreSQL + pgvector, LangChain Ollama, JWT/Argon2, Pytest, Docker and GitHub Actions. No Locust, Java or other excluded technologies.
 
 ## Start on Windows (fresh installation)
@@ -19,3 +19,4 @@ Create an empty GitHub repo, initialize Git inside this folder, commit and push.
 
 ## Local AI upgrade
 The provider is ChatOllama with Qwen 2.5:3b and OllamaEmbeddings with Nomic Embed Text (768 dimensions). The previous PPT and PDF describe the original OpenAI design and need updating after live evaluation. Do not report OpenAI as the provider for this version.
+

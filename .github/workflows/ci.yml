@@ -1,4 +1,4 @@
-name: AI Habitat CI
+﻿name: UrbanNest CI
 on: [push, pull_request]
 jobs:
   backend:
@@ -32,3 +32,4 @@ jobs:
         with: {node-version: '22'}
       - run: npm install
       - run: npm run build
+
