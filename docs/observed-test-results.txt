@@ -1,0 +1,4 @@
+Recorded from the supplied final local Pytest screenshot (14 Dec 2026):
+9 passed, 1 warning in 9.19s
+Warning: dependency deprecation in Starlette TestClient/AnyIO.
+Evidence: screenshots/pytest.png

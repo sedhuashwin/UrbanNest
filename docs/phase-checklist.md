@@ -1,6 +1,9 @@
-# Roadmap traceability
-1–8: Setup, dataset, JWT, property CRUD, favorites/filtering, profile/matching, React views and API integration are implemented. Local API tests passed; browser verification pending.
-9–14: LangChain OpenAI integration, pgvector embeddings, semantic search, RAG, summaries and evaluation script implemented. Mocked route tests passed. Live embedding, retrieval, grounding and summary validation pending.
-15: Seven local pytest tests passed; PostgreSQL CI and frontend runtime pending.
-16: Docker images, Compose, CI and private cloud demo instructions included; actual execution/deployment pending.
-17: README, architecture, ER diagram, Postman collection, report and presentation included. GitHub push and real screenshots pending.
+# UrbanNest final status
+
+- Local full-stack application and local AI verified.
+- 9 local Pytest tests passed; latest observed CI passed in 45s.
+- Three retrieval cases hit at rank 1 and top 3.
+- Functional API checks reported complete by operator; no collection-run evidence.
+- Screenshots and final documentation assembled.
+- Remaining: replace old documents, review staged files for credentials, push and verify CI.
+- Cloud deployment and broad LLM grounding evaluation are not complete.

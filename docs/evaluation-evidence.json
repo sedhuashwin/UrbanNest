@@ -1,0 +1,40 @@
+{
+  "hit_at_3": 1.0,
+  "hit_at_1_derived_from_returned_order": 1.0,
+  "queries": 3,
+  "cases": [
+    {
+      "query": "furnished quiet home close to metro in Chennai",
+      "expected": "Metro Nest",
+      "sources": [
+        "Metro Nest",
+        "Budget Residency",
+        "Green Courtyard"
+      ],
+      "answer": "Property ID 1 matches the description \"furnished; quiet building; Near metro station\" in Chennai.",
+      "grounding_review": "pending human review"
+    },
+    {
+      "query": "pet friendly garden balcony",
+      "expected": "Green Courtyard",
+      "sources": [
+        "Green Courtyard",
+        "Lakeview Share",
+        "Tech Park Studio"
+      ],
+      "answer": "Property ID: 2\nDescription: Green Courtyard is a garden apartment with a balcony and is pet-friendly. It has limited parking space and a peaceful garden.",
+      "grounding_review": "pending human review"
+    },
+    {
+      "query": "tech park high speed internet",
+      "expected": "Tech Park Studio",
+      "sources": [
+        "Tech Park Studio",
+        "Metro Nest",
+        "Green Courtyard"
+      ],
+      "answer": "For property ID 3, titled \"Tech Park Studio\", the description mentions \"high speed internet\". Therefore, the answer to the query \"tech park high speed internet\" is available and confirmed.",
+      "grounding_review": "pending human review"
+    }
+  ]
+}
