@@ -88,7 +88,7 @@ async def lifespan(app):
         if not db.scalar(select(Property.id).limit(1)):
             db.add_all([Property(title=t,city=c,rent=r,bedrooms=b,description=d,reviews=v) for t,c,r,b,d,v in SEED])
     yield
-app=FastAPI(title="AI Habitat",lifespan=lifespan)
+app=FastAPI(title="UrbanNest",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=os.getenv("CORS_ORIGINS","http://localhost:5173,http://127.0.0.1:5173").split(","),allow_methods=["*"],allow_headers=["*"])
 def public(p): return {k:getattr(p,k) for k in ["id","title","city","rent","bedrooms","description","reviews","owner_id"]}
 def current(token:str=Depends(oauth)):
