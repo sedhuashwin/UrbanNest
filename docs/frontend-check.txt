@@ -1,0 +1,1 @@
+JSX syntax parsed with TypeScript parser. No syntax diagnostics. npm dependencies and browser execution not verified in this environment.

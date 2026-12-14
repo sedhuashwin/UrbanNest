@@ -1,0 +1,218 @@
+{
+  "info": {
+    "name": "AI Habitat",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8001"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health",
+        "header": []
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/signup",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"demo@example.com\", \"password\": \"demo-password-123\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/login",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "demo@example.com"
+            },
+            {
+              "key": "password",
+              "value": "demo-password-123"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set(\"token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/properties?city=Chennai&max_rent=20000",
+        "header": []
+      }
+    },
+    {
+      "name": "Profile",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/profile",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"city\": \"Chennai\", \"budget\": 20000, \"sleep\": \"early\", \"cleanliness\": \"tidy\", \"roommate_opt_in\": true}"
+        }
+      }
+    },
+    {
+      "name": "Favorite",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/favorites/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Favorites",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/favorites",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Roommates",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/roommates",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Semantic",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/semantic",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\": \"quiet furnished home\"}"
+        }
+      }
+    },
+    {
+      "name": "Assistant",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/assistant",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\": \"quiet furnished home\"}"
+        }
+      }
+    },
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/reviews/1/summary",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create listing",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/properties",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Example home\", \"city\": \"Chennai\", \"rent\": 12000, \"bedrooms\": 1, \"description\": \"Fictional listing\"}"
+        }
+      }
+    }
+  ]
+}
